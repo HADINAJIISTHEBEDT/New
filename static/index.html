@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram DM Sender</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="logo-icon">✉</div>
+        Instagram DM Sender
+      </div>
+      <p class="subtitle">Send direct messages and message requests to private accounts</p>
+    </header>
+
+    <div class="info-box">
+      <strong>How it works:</strong> For most private accounts you don't follow, your message goes to
+      <em>Message Requests</em> (not the main inbox). If someone has turned off message requests or
+      only allows messages from people they follow, Instagram blocks the send — that cannot be bypassed.
+    </div>
+
+  <!-- Login -->
+    <section class="card" id="login-section">
+      <h2>1. Log in to Instagram</h2>
+      <div id="login-status" class="status-badge offline hidden">
+        <span id="status-dot">●</span>
+        <span id="status-text">Not logged in</span>
+      </div>
+
+      <form id="login-form">
+        <label for="username">Instagram username</label>
+        <input type="text" id="username" name="username" placeholder="your_username" required autocomplete="username">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Your password" required autocomplete="current-password">
+
+        <div id="verification-field" class="hidden">
+          <label for="verification_code">Verification code (email / SMS)</label>
+          <input type="text" id="verification_code" name="verification_code" placeholder="6-digit code">
+        </div>
+
+        <div class="row">
+          <button type="submit" class="btn btn-primary" id="login-btn">Log in</button>
+          <button type="button" class="btn btn-secondary hidden" id="logout-btn">Log out</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Send messages -->
+    <section class="card hidden" id="send-section">
+      <h2>2. Send messages</h2>
+
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="single">Single</button>
+        <button type="button" class="tab" data-tab="bulk">Bulk</button>
+      </div>
+
+      <form id="single-form" class="tab-panel" data-panel="single">
+        <label for="target">Recipient username</label>
+        <input type="text" id="target" placeholder="recipient_username (no @)" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Type your message..." required maxlength="1000"></textarea>
+
+        <button type="submit" class="btn btn-primary">Send message</button>
+      </form>
+
+      <form id="bulk-form" class="tab-panel hidden" data-panel="bulk">
+        <label for="targets">Recipient usernames (one per line)</label>
+        <textarea id="targets" placeholder="user1&#10;user2&#10;user3" rows="6" required></textarea>
+
+        <label for="bulk-message">Message</label>
+        <textarea id="bulk-message" placeholder="Same message for all recipients..." required maxlength="1000"></textarea>
+
+        <label for="delay">Delay between sends (seconds)</label>
+        <input type="number" id="delay" value="3" min="1" max="60" step="1">
+
+        <button type="submit" class="btn btn-primary">Send to all</button>
+      </form>
+
+      <div id="results"></div>
+    </section>
+
+    <footer>
+      Uses your Instagram session locally. Credentials are not stored — only session tokens on the server.
+      Respect Instagram limits and recipient privacy.
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

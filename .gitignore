@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.env
+sessions/
+*.session
+.venv/
+venv/
