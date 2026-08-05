@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram Viewer Analytics</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="logo-icon">👁</div>
+        Instagram Viewer Analytics
+      </div>
+      <p class="subtitle">Named viewers: stories only — Instagram never exposes profile or post viewers</p>
+    </header>
+
+    <div class="info-box warning">
+      <strong>Instagram does not show profile or post viewers to anyone.</strong>
+      <p class="info-lead">Not in the official app, not in Business Insights, and not through any third-party tool. This app cannot bypass that — no app can.</p>
+      <ul>
+        <li><strong>Stories</strong> — ✅ full list of accounts who viewed (use the <em>Story viewers</em> tab)</li>
+        <li><strong>Posts / Reels</strong> — ❌ view counts only; no named viewer list</li>
+        <li><strong>Profile visits</strong> — ❌ total count only (some Business accounts); no named visitor list</li>
+      </ul>
+    </div>
+
+    <section class="card" id="login-section">
+      <h2>1. Log in to Instagram</h2>
+      <div id="login-status" class="status-badge offline hidden">
+        <span id="status-dot">●</span>
+        <span id="status-text">Not logged in</span>
+      </div>
+
+      <form id="login-form">
+        <label for="username">Instagram username</label>
+        <input type="text" id="username" name="username" placeholder="your_username" required autocomplete="username">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Your password" required autocomplete="current-password">
+
+        <div id="verification-field" class="hidden">
+          <label for="verification_code">Verification code (email / SMS)</label>
+          <input type="text" id="verification_code" name="verification_code" placeholder="6-digit code">
+        </div>
+
+        <div class="row">
+          <button type="submit" class="btn btn-primary" id="login-btn">Log in</button>
+          <button type="button" class="btn btn-secondary hidden" id="logout-btn">Log out</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card hidden" id="analytics-section">
+      <h2>2. Viewer analytics</h2>
+
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="stories">Story viewers</button>
+        <button type="button" class="tab" data-tab="posts">Posts</button>
+        <button type="button" class="tab" data-tab="account">Account insights</button>
+      </div>
+
+      <div class="tab-panel" data-panel="stories">
+        <p class="panel-desc">Stories are the only place Instagram shows <em>who</em> viewed your content.</p>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="load-stories-btn">Load my stories</button>
+          <label class="checkbox-label">
+            <input type="checkbox" id="include-archived" checked>
+            Include archived stories
+          </label>
+        </div>
+        <div id="stories-list" class="item-grid"></div>
+        <div id="story-viewers-panel" class="hidden">
+          <h3 id="story-viewers-title">Viewers</h3>
+          <div id="story-viewers-list" class="user-list"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel hidden" data-panel="posts">
+        <div class="info-box blocked">
+          <strong>Post viewer lists do not exist on Instagram.</strong>
+          You can see how many views a Reel/video got, and who <em>liked</em> a post — but Instagram never reveals which accounts <em>viewed</em> a feed post or Reel. Apps that claim otherwise show fake data.
+        </div>
+        <p class="panel-desc">Below: view/like totals and likers (people who liked — not viewers).</p>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="load-posts-btn">Load my posts</button>
+          <button type="button" class="btn btn-secondary" id="goto-stories-from-posts">See story viewers instead</button>
+        </div>
+        <div id="posts-list" class="item-grid"></div>
+        <div id="post-detail-panel" class="hidden">
+          <h3 id="post-detail-title">Post details</h3>
+          <div id="post-metrics" class="metrics-grid"></div>
+          <h4>Likers <span class="muted">(engagement, not viewers)</span></h4>
+          <div id="post-likers-list" class="user-list"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel hidden" data-panel="account">
+        <div class="info-box blocked">
+          <strong>Profile visitor lists do not exist on Instagram.</strong>
+          Business/Creator accounts may see a <em>total number</em> of profile visits — never the usernames of visitors. This tab shows those aggregate metrics only.
+        </div>
+        <p class="panel-desc">Requires Business or Creator account. Named profile viewers are not available anywhere.</p>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="load-insights-btn">Load account insights</button>
+          <button type="button" class="btn btn-secondary" id="goto-stories-from-account">See story viewers instead</button>
+        </div>
+        <div id="account-insights" class="metrics-grid"></div>
+      </div>
+
+      <div id="results"></div>
+    </section>
+
+    <footer>
+      Sessions stored locally on the server. Instagram limits third-party access — use responsibly.
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
