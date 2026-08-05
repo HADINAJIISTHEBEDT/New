@@ -350,15 +350,20 @@ document.getElementById("load-stories-btn").addEventListener("click", loadStorie
 document.getElementById("load-posts-btn").addEventListener("click", loadPosts);
 document.getElementById("load-insights-btn").addEventListener("click", loadAccountInsights);
 
-document.querySelectorAll(".tab").forEach((tab) => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
-    tab.classList.add("active");
-    const name = tab.dataset.tab;
-    document.querySelectorAll(".tab-panel").forEach((panel) => {
-      panel.classList.toggle("hidden", panel.dataset.panel !== name);
-    });
+function switchTab(name) {
+  document.querySelectorAll(".tab").forEach((t) => {
+    t.classList.toggle("active", t.dataset.tab === name);
   });
+  document.querySelectorAll(".tab-panel").forEach((panel) => {
+    panel.classList.toggle("hidden", panel.dataset.panel !== name);
+  });
+}
+
+document.querySelectorAll(".tab").forEach((tab) => {
+  tab.addEventListener("click", () => switchTab(tab.dataset.tab));
 });
+
+document.getElementById("goto-stories-from-posts").addEventListener("click", () => switchTab("stories"));
+document.getElementById("goto-stories-from-account").addEventListener("click", () => switchTab("stories"));
 
 checkStatus();

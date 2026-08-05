@@ -247,6 +247,17 @@ textarea {
   border-color: rgba(245, 158, 11, 0.4);
 }
 
+.info-box.blocked {
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.info-lead {
+  margin: 0.35rem 0 0.5rem;
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
 .panel-desc {
   color: var(--muted);
   font-size: 0.875rem;

@@ -13,15 +13,16 @@
         <div class="logo-icon">👁</div>
         Instagram Viewer Analytics
       </div>
-      <p class="subtitle">See who viewed your stories and engagement metrics for posts</p>
+      <p class="subtitle">Named viewers: stories only — Instagram never exposes profile or post viewers</p>
     </header>
 
     <div class="info-box warning">
-      <strong>What Instagram allows:</strong>
+      <strong>Instagram does not show profile or post viewers to anyone.</strong>
+      <p class="info-lead">Not in the official app, not in Business Insights, and not through any third-party tool. This app cannot bypass that — no app can.</p>
       <ul>
-        <li><strong>Stories</strong> — individual viewer accounts (the only content type with named viewers)</li>
-        <li><strong>Posts</strong> — total view/like counts only; no list of who viewed</li>
-        <li><strong>Profile</strong> — aggregate insights on Business/Creator accounts; no named profile viewers</li>
+        <li><strong>Stories</strong> — ✅ full list of accounts who viewed (use the <em>Story viewers</em> tab)</li>
+        <li><strong>Posts / Reels</strong> — ❌ view counts only; no named viewer list</li>
+        <li><strong>Profile visits</strong> — ❌ total count only (some Business accounts); no named visitor list</li>
       </ul>
     </div>
 
@@ -77,8 +78,15 @@
       </div>
 
       <div class="tab-panel hidden" data-panel="posts">
-        <p class="panel-desc">Posts show totals only — Instagram does not expose individual post viewers.</p>
-        <button type="button" class="btn btn-primary" id="load-posts-btn">Load my posts</button>
+        <div class="info-box blocked">
+          <strong>Post viewer lists do not exist on Instagram.</strong>
+          You can see how many views a Reel/video got, and who <em>liked</em> a post — but Instagram never reveals which accounts <em>viewed</em> a feed post or Reel. Apps that claim otherwise show fake data.
+        </div>
+        <p class="panel-desc">Below: view/like totals and likers (people who liked — not viewers).</p>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="load-posts-btn">Load my posts</button>
+          <button type="button" class="btn btn-secondary" id="goto-stories-from-posts">See story viewers instead</button>
+        </div>
         <div id="posts-list" class="item-grid"></div>
         <div id="post-detail-panel" class="hidden">
           <h3 id="post-detail-title">Post details</h3>
@@ -89,8 +97,15 @@
       </div>
 
       <div class="tab-panel hidden" data-panel="account">
-        <p class="panel-desc">Requires a Business or Creator account. Shows aggregate metrics — not individual profile viewers.</p>
-        <button type="button" class="btn btn-primary" id="load-insights-btn">Load account insights</button>
+        <div class="info-box blocked">
+          <strong>Profile visitor lists do not exist on Instagram.</strong>
+          Business/Creator accounts may see a <em>total number</em> of profile visits — never the usernames of visitors. This tab shows those aggregate metrics only.
+        </div>
+        <p class="panel-desc">Requires Business or Creator account. Named profile viewers are not available anywhere.</p>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="load-insights-btn">Load account insights</button>
+          <button type="button" class="btn btn-secondary" id="goto-stories-from-account">See story viewers instead</button>
+        </div>
         <div id="account-insights" class="metrics-grid"></div>
       </div>
 
