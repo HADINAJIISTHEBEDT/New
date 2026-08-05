@@ -3,26 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Instagram DM Sender</title>
+  <title>Instagram Viewer Analytics</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <div class="container">
     <header>
       <div class="logo">
-        <div class="logo-icon">✉</div>
-        Instagram DM Sender
+        <div class="logo-icon">👁</div>
+        Instagram Viewer Analytics
       </div>
-      <p class="subtitle">Send direct messages and message requests to private accounts</p>
+      <p class="subtitle">See who viewed your stories and engagement metrics for posts</p>
     </header>
 
-    <div class="info-box">
-      <strong>How it works:</strong> For most private accounts you don't follow, your message goes to
-      <em>Message Requests</em> (not the main inbox). If someone has turned off message requests or
-      only allows messages from people they follow, Instagram blocks the send — that cannot be bypassed.
+    <div class="info-box warning">
+      <strong>What Instagram allows:</strong>
+      <ul>
+        <li><strong>Stories</strong> — individual viewer accounts (the only content type with named viewers)</li>
+        <li><strong>Posts</strong> — total view/like counts only; no list of who viewed</li>
+        <li><strong>Profile</strong> — aggregate insights on Business/Creator accounts; no named profile viewers</li>
+      </ul>
     </div>
 
-  <!-- Login -->
     <section class="card" id="login-section">
       <h2>1. Log in to Instagram</h2>
       <div id="login-status" class="status-badge offline hidden">
@@ -49,44 +51,54 @@
       </form>
     </section>
 
-    <!-- Send messages -->
-    <section class="card hidden" id="send-section">
-      <h2>2. Send messages</h2>
+    <section class="card hidden" id="analytics-section">
+      <h2>2. Viewer analytics</h2>
 
       <div class="tabs">
-        <button type="button" class="tab active" data-tab="single">Single</button>
-        <button type="button" class="tab" data-tab="bulk">Bulk</button>
+        <button type="button" class="tab active" data-tab="stories">Story viewers</button>
+        <button type="button" class="tab" data-tab="posts">Posts</button>
+        <button type="button" class="tab" data-tab="account">Account insights</button>
       </div>
 
-      <form id="single-form" class="tab-panel" data-panel="single">
-        <label for="target">Recipient username</label>
-        <input type="text" id="target" placeholder="recipient_username (no @)" required>
+      <div class="tab-panel" data-panel="stories">
+        <p class="panel-desc">Stories are the only place Instagram shows <em>who</em> viewed your content.</p>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="load-stories-btn">Load my stories</button>
+          <label class="checkbox-label">
+            <input type="checkbox" id="include-archived" checked>
+            Include archived stories
+          </label>
+        </div>
+        <div id="stories-list" class="item-grid"></div>
+        <div id="story-viewers-panel" class="hidden">
+          <h3 id="story-viewers-title">Viewers</h3>
+          <div id="story-viewers-list" class="user-list"></div>
+        </div>
+      </div>
 
-        <label for="message">Message</label>
-        <textarea id="message" placeholder="Type your message..." required maxlength="1000"></textarea>
+      <div class="tab-panel hidden" data-panel="posts">
+        <p class="panel-desc">Posts show totals only — Instagram does not expose individual post viewers.</p>
+        <button type="button" class="btn btn-primary" id="load-posts-btn">Load my posts</button>
+        <div id="posts-list" class="item-grid"></div>
+        <div id="post-detail-panel" class="hidden">
+          <h3 id="post-detail-title">Post details</h3>
+          <div id="post-metrics" class="metrics-grid"></div>
+          <h4>Likers <span class="muted">(engagement, not viewers)</span></h4>
+          <div id="post-likers-list" class="user-list"></div>
+        </div>
+      </div>
 
-        <button type="submit" class="btn btn-primary">Send message</button>
-      </form>
-
-      <form id="bulk-form" class="tab-panel hidden" data-panel="bulk">
-        <label for="targets">Recipient usernames (one per line)</label>
-        <textarea id="targets" placeholder="user1&#10;user2&#10;user3" rows="6" required></textarea>
-
-        <label for="bulk-message">Message</label>
-        <textarea id="bulk-message" placeholder="Same message for all recipients..." required maxlength="1000"></textarea>
-
-        <label for="delay">Delay between sends (seconds)</label>
-        <input type="number" id="delay" value="3" min="1" max="60" step="1">
-
-        <button type="submit" class="btn btn-primary">Send to all</button>
-      </form>
+      <div class="tab-panel hidden" data-panel="account">
+        <p class="panel-desc">Requires a Business or Creator account. Shows aggregate metrics — not individual profile viewers.</p>
+        <button type="button" class="btn btn-primary" id="load-insights-btn">Load account insights</button>
+        <div id="account-insights" class="metrics-grid"></div>
+      </div>
 
       <div id="results"></div>
     </section>
 
     <footer>
-      Uses your Instagram session locally. Credentials are not stored — only session tokens on the server.
-      Respect Instagram limits and recipient privacy.
+      Sessions stored locally on the server. Instagram limits third-party access — use responsibly.
     </footer>
   </div>
 
